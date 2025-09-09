@@ -1,0 +1,224 @@
+body{
+    margin: 0;
+    padding: 0;
+}
+#GameScreen {
+    background-image: url('Background_Sky.jpg');
+    background-size: cover; /* or use contain */
+    height: 100vh;
+    width: 100vw;
+    padding: 0;
+    margin: 0;
+    color: black;
+}
+#content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+#player {
+    background-image: url('Player.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: rotate(15deg);
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+}
+#hitbox {
+    width: 54px;
+    height: 25px;
+    /*background-color: rgba(0, 0, 255, 0.5); /* Semi-transparent blue */
+    position: absolute;
+    top: 0px; /* Adjust as needed */
+    left: 0px; /* Adjust as needed */
+    transform: rotate(-15deg);
+
+}
+
+.pipe {
+    background-color: #4caf50;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5) inset;
+    position: relative;
+    z-index: 1;
+}
+
+.pipe-top::after,
+.pipe-bottom::after {
+    content: "";
+    display: block;
+    width: 110%;
+    height: 18px;
+    background: #4caf50;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5) inset;
+    position: absolute;
+    left: -5%;
+}
+
+.pipe-top::after {
+    bottom: -12px;
+}
+
+.pipe-bottom::after {
+    top: -12px;
+}
+
+#score {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: black;
+    font-size: 24px;
+    background-color: #e1f5fe;
+    padding: 8px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000; /* Ensure it's above other elements */
+}
+#menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1000; /* Ensure it's above other elements */
+}
+#pauseMenu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1000;
+    background: linear-gradient(135deg, #fffde4 0%, #e1f5fe 100%);
+    padding: 36px 32px 28px 32px;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    min-width: 320px;
+}
+#pauseMenu h2 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 2em;
+    color: #1976d2;
+    margin-bottom: 20px;
+    text-shadow: 1px 2px 8px #90caf9;
+}
+#pauseMenu button {
+    font-size: 1.1em;
+    padding: 10px 28px;
+    margin: 10px 12px 0 12px;
+    background: linear-gradient(90deg, #4caf50 60%, #81c784 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(76,175,80,0.18);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+#pauseMenu button:hover {
+    background: linear-gradient(90deg, #388e3c 60%, #66bb6a 100%);
+    transform: scale(1.05);
+}
+
+#gameOverMenu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1000;
+    background: linear-gradient(135deg, #ffe0e0 0%, #fffde4 100%);
+    padding: 40px 36px 32px 36px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    min-width: 340px;
+}
+
+#gameOverMenu h2 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 2.2em;
+    color: #d32f2f;
+    margin-bottom: 18px;
+    text-shadow: 1px 2px 8px #ffcdd2;
+}
+
+#gameOverMenu .final-score {
+    font-size: 1.3em;
+    color: #333;
+    margin-bottom: 22px;
+}
+
+#gameOverMenu button {
+    font-size: 1.1em;
+    padding: 10px 28px;
+    margin: 10px 12px 0 12px;
+    background: linear-gradient(90deg, #1976d2 60%, #64b5f6 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(25,118,210,0.18);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+#gameOverMenu button:hover {
+    background: linear-gradient(90deg, #0d47a1 60%, #1976d2 100%);
+    transform: scale(1.05);
+}
+
+#mainMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e3f2fd 0%, #b3e5fc 100%);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    padding: 48px 32px;
+    margin: 40px auto;
+    max-width: 400px;
+}
+
+#mainMenu h1 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 2.5em;
+    color: #1976d2;
+    margin-bottom: 24px;
+    text-shadow: 1px 2px 8px #90caf9;
+}
+
+#mainMenu button#startButton {
+    font-size: 1.3em;
+    padding: 12px 36px;
+    background: linear-gradient(90deg, #4caf50 60%, #81c784 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(76,175,80,0.18);
+    cursor: pointer;
+    margin-bottom: 24px;
+    transition: background 0.2s, transform 0.2s;
+}
+#mainMenu button#startButton:hover {
+    background: linear-gradient(90deg, #388e3c 60%, #66bb6a 100%);
+    transform: scale(1.05);
+}
+
+.menu-desc {
+    color: #333;
+    font-size: 1.1em;
+    text-align: center;
+    margin-top: 0;
+    opacity: 0.85;
+}
+.credits {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 12px;
+    opacity: 0.75;
+}
